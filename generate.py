@@ -5,6 +5,7 @@ Most, if not all timezones are valid until 2038.
 *This was created with help from Gemini 2.5 Flash
 """
 import os
+import json
 import pytz
 from icalendar import Timezone
 
@@ -29,7 +30,7 @@ def generate_ical_timezone(tzid: str) -> str:
     except Exception as e:
         return f"An unexpected error occurred: {e}"
 
-
+  
 
 def write_timezone_to_file(file: str, filename: str) -> None:
     """
@@ -63,16 +64,27 @@ def timezone_ids() -> list[str]:
 
 
 def main() -> None:
+    """
+    Main function to generate VTIMEZONE components for all IANA time zones
+    and save them to individual .ics files and a JSON mapping file.
+    """
     processed: list[str] = []
+    tz_map: dict[str, str] = {}
     os.makedirs('./tz', exist_ok=True)
 
     for tzid in timezone_ids():
         processed.append(tzid)
         ical_tz = generate_ical_timezone(tzid)
+        tz_map[tzid] = ical_tz
         print(f"Generated VTIMEZONE for: {tzid}")
         filename = tzid.replace('/', '_')
         write_timezone_to_file(ical_tz, filename)
 
+
+
+    with open('./tz/timezones.json', 'w') as f:
+        json.dump(tz_map, f, indent=4)
+        f.close()
 
     with open('./tz/generated_timezones.txt', 'w') as f:
         for tzid in processed:

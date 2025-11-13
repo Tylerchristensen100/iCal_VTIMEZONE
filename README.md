@@ -8,6 +8,7 @@ The generated .ics files can be used in calendar applications that support iCale
 - Generates a valid VTIMEZONE component for each IANA time zone.
 - Outputs each timezone as a separate .ics file in the `tz/` directory.
 - Creates a `generated_timezones.txt` file listing all generated time zones.
+- Generates a `timezones.json` file mapping time zone IDs to their VTIMEZONE components.
 - Compatible with calendar applications until 2038 (due to library limitations).
 
 ## Requirements
