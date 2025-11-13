@@ -19,7 +19,7 @@ The generated .ics files can be used in calendar applications that support iCale
 ## Getting Started
 1. Clone the repository:
    ```bash
-   git clone https://github.com/yourusername/tz_generator.git
+   git clone https://github.com/Tylerchristensen100/iCal_VTIMEZONE.git
    ```  
 
 2. Install the required dependencies:
